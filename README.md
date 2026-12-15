@@ -64,6 +64,13 @@ The model flagged about **11% of orders** and caught just over a third of cancel
 
 The results describe one store over three months. The data cannot establish whether staffing caused the exam-week increase. All proposed gains are scenario estimates pending a live pilot.
 
+## Run the analysis
+
+1. Open [Midnight_cart_solution.ipynb](Midnight_cart_solution.ipynb) in Google Colab and upload [midnight_cart_orders.csv](midnight_cart_orders.csv) to the runtime working directory.
+2. Upload [requirements.txt](requirements.txt) to the same directory and run `%pip install -r requirements.txt` in a new first cell. Colab supplies the download helper. Python includes SQLite.
+3. Run the notebook from top to bottom. It writes [midnight_orders_cleaned.csv](midnight_orders_cleaned.csv), triggers a browser download and runs SQL comparisons and model evaluation. Allow the download if prompted.
+4. Check for 2,700 unique orders and 59 review flags at the selected threshold. See the [team presentation](Midnight_Cart_Final_Presentation.pptx) for the business recommendations.
+
 ---
 
 **Team project** · [Sarthak Gupta](https://github.com/sarthakgupta1903-ux) · [LinkedIn](https://www.linkedin.com/in/sarthakgupta2003)
