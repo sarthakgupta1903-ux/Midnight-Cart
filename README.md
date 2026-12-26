@@ -54,18 +54,31 @@ The model flagged about **11% of orders** and caught just over a third of cancel
 
 ### Model Performance
 
-Logistic Regression was selected after comparing three models using stratified 5-fold cross-validation.
+Three classification models were compared using stratified 5-fold cross-validation on 2,160 training orders.
 
-| Metric | Result |
-|---|---:|
-| ROC-AUC | 0.7376 |
-| Mean CV F1-score | 0.409 |
-| Classification threshold | 0.75 |
-| Precision | 49.2% |
-| Recall | 36.7% |
-| F1-score | 0.420 |
-| F0.5-score | 0.460 |
-| False positive reduction | 77.3% |
+| Model | Mean CV F1 | Standard deviation |
+|---|---:|---:|
+| Logistic Regression | 0.409 | 0.032 |
+| Random Forest | 0.404 | 0.050 |
+| XGBoost | 0.288 | 0.011 |
+
+Logistic Regression was selected based on its marginally higher mean F1-score. Random Forest performed similarly.
+
+The selected model achieved a test ROC-AUC of **0.7376** on 540 orders.
+
+Using out-of-fold training predictions and the F0.5-score, the classification threshold was increased from 0.50 to 0.75 to prioritize precision.
+
+| Metric | Default (0.50) | Selected (0.75) |
+|---|---:|---:|
+| Precision | 28.3% | 49.2% |
+| Recall | 65.8% | 36.7% |
+| F1-score | 0.395 | 0.420 |
+| False positives | 132 | 30 |
+| True positives | 52 | 29 |
+
+The selected threshold reduced false positives by 77.3%, creating a smaller operational review queue, but detected fewer cancellations.
+
+**Limitations:** Earlier test-set inspection and full-dataset exploratory analysis limit evaluation independence. Suspicious zero-basket and zero-rider records may also affect model generalization. Fresh independent validation is required before operational deployment.
 
 Threshold optimization prioritized precision to reduce unnecessary operational alerts, at the expense of recall.
 
