@@ -49,11 +49,27 @@ Using 2,160 training orders and five-fold cross-validation, logistic regression 
 | Actual cancellations among flagged orders | 29 |
 | False alarms | 30 |
 | Cancellations missed | 50 |
-| Precision | 49.2% |
-| Recall | 36.7% |
 
 The model flagged about **11% of orders** and caught just over a third of cancellations. Predicting delivery for every order would score 85.4% accuracy, slightly above the model’s 85.2%, while missing every cancellation. The practical question is whether staff can help enough flagged customers to justify the review time.
 
+### Model Performance
+
+Logistic Regression was selected after comparing three models using stratified 5-fold cross-validation.
+
+| Metric | Result |
+|---|---:|
+| ROC-AUC | 0.7376 |
+| Mean CV F1-score | 0.409 |
+| Classification threshold | 0.75 |
+| Precision | 49.2% |
+| Recall | 36.7% |
+| F1-score | 0.420 |
+| F0.5-score | 0.460 |
+| False positive reduction | 77.3% |
+
+Threshold optimization prioritized precision to reduce unnecessary operational alerts, at the expense of recall.
+
+Earlier test-set inspection limits evaluation independence. Further validation on fresh data is required before operational deployment.
 ## Data and methods
 
 - **Scope** — One store, 1 July–29 September 2026. Each row represents one order.
